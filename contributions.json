@@ -1,6 +1,21 @@
 {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "items": [
+    {
+      "repo": "HKUDS/nanobot",
+      "number": 6879,
+      "title": "Subagent tasks spawned from Telegram fail to reload after a restart: integer `origin_message_id`",
+      "url": "https://github.com/HKUDS/nanobot/issues/6879",
+      "kind": "issue",
+      "state": "closed",
+      "role": "author",
+      "date": "2026-12-01",
+      "fixed_by": {
+        "number": 6882,
+        "url": "https://github.com/HKUDS/nanobot/pull/6882",
+        "role": "co-author"
+      }
+    },
     {
       "repo": "HKUDS/nanobot",
       "number": 6649,
