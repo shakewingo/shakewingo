@@ -1,6 +1,21 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-14",
   "items": [
+    {
+      "repo": "HKUDS/nanobot",
+      "number": 7053,
+      "title": "Integer message ids still break subagent reload: NapCat and cron jobs saved before #6882",
+      "url": "https://github.com/HKUDS/nanobot/issues/7053",
+      "kind": "issue",
+      "state": "closed",
+      "role": "author",
+      "date": "2026-12-07",
+      "fixed_by": {
+        "number": 7096,
+        "url": "https://github.com/HKUDS/nanobot/pull/7096",
+        "role": "co-author"
+      }
+    },
     {
       "repo": "HKUDS/nanobot",
       "number": 6879,
