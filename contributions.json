@@ -1,6 +1,16 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-21",
   "items": [
+    {
+      "repo": "openenv/OpenEnv",
+      "number": 1892,
+      "title": "docs: use the env folder as the Docker build context",
+      "url": "https://github.com/openenv/OpenEnv/pull/1892",
+      "kind": "pr",
+      "state": "open",
+      "role": "author",
+      "date": "2026-12-18"
+    },
     {
       "repo": "HKUDS/nanobot",
       "number": 7053,
