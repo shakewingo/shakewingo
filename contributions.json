@@ -1,13 +1,53 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-28",
   "items": [
+    {
+      "repo": "HKUDS/nanobot",
+      "number": 7611,
+      "title": "fix(providers): keep reported usage when a Responses stream fails",
+      "url": "https://github.com/HKUDS/nanobot/pull/7611",
+      "kind": "pr",
+      "state": "open",
+      "role": "author",
+      "date": "2026-12-25"
+    },
+    {
+      "repo": "HKUDS/nanobot",
+      "number": 7608,
+      "title": "fix(triggers): run local triggers in isolated subagents like scheduled checks",
+      "url": "https://github.com/HKUDS/nanobot/pull/7608",
+      "kind": "pr",
+      "state": "merged",
+      "role": "author",
+      "date": "2026-12-25"
+    },
+    {
+      "repo": "HKUDS/nanobot",
+      "number": 7582,
+      "title": "fix(cron): keep Dream run history across gateway restarts",
+      "url": "https://github.com/HKUDS/nanobot/pull/7582",
+      "kind": "pr",
+      "state": "merged",
+      "role": "author",
+      "date": "2026-12-24"
+    },
+    {
+      "repo": "openenv/OpenEnv",
+      "number": 1924,
+      "title": "docs: more Docker build commands use the repo root as the context",
+      "url": "https://github.com/openenv/OpenEnv/issues/1924",
+      "kind": "issue",
+      "state": "open",
+      "role": "author",
+      "date": "2026-12-23"
+    },
     {
       "repo": "openenv/OpenEnv",
       "number": 1892,
       "title": "docs: use the env folder as the Docker build context",
       "url": "https://github.com/openenv/OpenEnv/pull/1892",
       "kind": "pr",
-      "state": "open",
+      "state": "merged",
       "role": "author",
       "date": "2026-12-18"
     },
