@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate contributions.json and the contributions table in README.md.
+"""Regenerate contributions.json and the contributions section in README.md.
+
+The section shows one foldable block per project, the latest active project first.
 
 Lists public issues and PRs opened in other people's repositories, plus merged
 PRs in those repositories that credit the user as a co-author. A co-authored PR
@@ -8,14 +10,16 @@ own. Co-authorship is searched only in those repositories because copies of an
 upstream project carry the same commits without being marked as forks.
 """
 
+import html
 import json
 import re
 import subprocess
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 
 USER = "shakewingo"
 HIDDEN_REPOS = ["lda-project/lda", "wyf3/llm_related"]
 HIDDEN_ITEMS = ["HKUDS/nanobot#5120"]
+VISIBLE_PROJECTS = 5
 
 LABELS = {
     ("pr", "merged", "author"): "✅ PR merged",
@@ -89,6 +93,66 @@ def coauthored(repos: set[str], known_urls: set[str]) -> list[dict]:
     return list(items.values())
 
 
+def summary(items: list[dict]) -> str:
+    """Return the non-zero counts. Merged PRs include those that fixed a listed issue."""
+    prs = [it for it in items if it["kind"] == "pr"]
+    merged = [it for it in prs if it["state"] == "merged"]
+    fixes = {it["fixed_by"]["url"] for it in items if "fixed_by" in it}
+    co_authored = len(fixes) + sum(it["role"] == "co-author" for it in merged)
+    counts = [
+        (len(merged) + len(fixes), "merged PR"),
+        (sum(it["state"] == "open" for it in prs), "open PR"),
+        (len(items) - len(prs), "issue"),
+    ]
+    parts = [f"<b>{n}</b> {noun}{'' if n == 1 else 's'}" for n, noun in counts if n]
+    if co_authored:
+        parts[0] += f" ({co_authored} co-authored)"
+    return " · ".join(parts)
+
+
+def format_date(day: str) -> str:
+    return date.fromisoformat(day).strftime("%b %-d, %Y").replace(" ", "&nbsp;")
+
+
+def item_line(it: dict) -> str:
+    icon, label = LABELS[it["kind"], it["state"], it["role"]].split(" ", 1)
+    title = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(it["title"], quote=False))
+    if fix := it.get("fixed_by"):
+        label += f", fixed by <a href=\"{fix['url']}\">#{fix['number']}</a> (co-authored)"
+    return (
+        f"<p>{icon} <a href=\"{it['url']}\">{title}</a><br>"
+        f"<sub>#{it['number']} · {label} · {format_date(it['date'])}</sub></p>"
+    )
+
+
+def project_table(projects: list[tuple[str, list[dict]]]) -> str:
+    rows = []
+    for repo, items in projects:
+        owner = repo.split("/")[0]
+        rows.append("\n".join([
+            "<tr><td width=\"900\"><details><summary>"
+            f"<img src=\"https://github.com/{owner}.png?size=40\" width=\"20\" height=\"20\" align=\"top\" alt=\"\"> "
+            f"<a href=\"https://github.com/{repo}\"><b>{repo}</b></a><br>"
+            f"<sub>{summary(items)} · latest&nbsp;{format_date(items[0]['date'])}</sub></summary><br>",
+            *map(item_line, items),
+            "</details></td></tr>",
+        ]))
+    return "\n".join(["<table>", *rows, "</table>"])
+
+
+def render(items: list[dict], updated: str) -> str:
+    """Return the README block. HTML is used so titles are never parsed as Markdown."""
+    by_repo = {}
+    for it in items:
+        by_repo.setdefault(it["repo"], []).append(it)
+    projects = list(by_repo.items())
+    parts = [project_table(projects[:VISIBLE_PROJECTS])]
+    if more := projects[VISIBLE_PROJECTS:]:
+        parts.append(f"<details>\n<summary>More projects ({len(more)})</summary>\n<br>\n{project_table(more)}\n</details>")
+    parts.append(f"<sub>Updated automatically on {updated}.</sub>")
+    return "\n\n".join(parts)
+
+
 def main() -> None:
     items = authored()
     by_url = {it["url"]: it for it in items}
@@ -106,24 +170,7 @@ def main() -> None:
         json.dump({"updated": updated, "items": items}, f, ensure_ascii=False, indent=2)
         f.write("\n")
 
-    rows = []
-    for it in items:
-        title = it["title"].replace("|", r"\|")
-        label = LABELS[it["kind"], it["state"], it["role"]]
-        if fix := it.get("fixed_by"):
-            label += " · 🤝 co-authored fix"
-            title += f" · fixed by [#{fix['number']}]({fix['url']}) (co-authored)"
-        rows.append(
-            f"| [{it['repo']}](https://github.com/{it['repo']}) "
-            f"| {label} | [#{it['number']}]({it['url']}) {title} | {it['date']} |"
-        )
-    block = "\n".join([
-        "| Project | Type | Title | Date |",
-        "| --- | --- | --- | --- |",
-        *rows,
-        "",
-        f"<sub>Updated automatically on {updated}.</sub>",
-    ])
+    block = render(items, updated)
     start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
     with open("README.md", encoding="utf-8") as f:
         text = f.read()

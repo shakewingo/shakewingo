@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "items": [
     {
       "repo": "HKUDS/nanobot",
@@ -7,7 +7,7 @@
       "title": "fix(providers): keep reported usage when a Responses stream fails",
       "url": "https://github.com/HKUDS/nanobot/pull/7611",
       "kind": "pr",
-      "state": "open",
+      "state": "merged",
       "role": "author",
       "date": "2026-12-25"
     },
@@ -107,7 +107,7 @@
       "title": "fix(agent): bound sustained-goal continuation when the turn goes idle",
       "url": "https://github.com/HKUDS/nanobot/pull/5257",
       "kind": "pr",
-      "state": "open",
+      "state": "closed",
       "role": "author",
       "date": "2026-08-05"
     },
