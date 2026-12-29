@@ -18,9 +18,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - name: Commit if changed
         run: |
-          git diff --quiet README.md contributions.json && exit 0
+          git diff --quiet README.md contributions.json contributions-light.svg contributions-dark.svg && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add README.md contributions.json
+          git add README.md contributions.json contributions-light.svg contributions-dark.svg
           git commit -m "chore: update contributions"
           git push
